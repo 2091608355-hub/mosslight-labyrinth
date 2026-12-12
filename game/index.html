@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosslight Labyrinth — The Cartographer's Descent</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Mosslight Labyrinth</h1>
+        <p class="tagline">The Cartographer's Descent — chart three drowned depths, gather the runes, and find the way out.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run status">
+      <div class="stat"><span class="stat-label">Depth</span><span id="hud-depth" class="stat-value">I</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span id="hud-time" class="stat-value">0:00.0</span></div>
+      <div class="stat"><span class="stat-label">Steps</span><span id="hud-steps" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Runes</span><span id="hud-runes" class="stat-value">◇◇◇</span></div>
+      <div class="stat"><span class="stat-label">Gems</span><span id="hud-gems" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Hearts</span><span id="hud-hearts" class="stat-value">♥♥♥</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="hud-score" class="stat-value">0</span></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="960" height="640" aria-label="Maze board"></canvas>
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">A maze of moss, water and old ink</p>
+          <h2 id="overlay-title">Chart the way out</h2>
+          <p id="overlay-body">You are the last cartographer of the Sunken Archive. Each depth hides three
+            tide-runes; only with all three will the exit gate open. Your lantern reveals the stone around
+            you, and every corridor you walk is inked onto the map at the right — it fills in as you go.
+            Beware the pale wisps: they drift toward lantern-light.</p>
+          <ul id="overlay-keys">
+            <li><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> walk</li>
+            <li><kbd>Shift</kbd> sprint (stamina)</li>
+            <li><kbd>H</kbd> hint thread (+10s)</li>
+            <li><kbd>Mouse</kbd> click a corridor to walk there</li>
+            <li><kbd>P</kbd> pause · <kbd>R</kbd> restart depth · <kbd>M</kbd> sound</li>
+          </ul>
+          <button id="overlay-button" type="button">Begin the descent</button>
+          <p id="overlay-best" class="best-line"></p>
+        </div>
+      </div>
+      <div id="toast" aria-live="polite"></div>
+    </div>
+
+    <aside id="side">
+      <div class="panel" id="map-panel">
+        <h3>Survey map <span class="panel-note">fills as you explore</span></h3>
+        <canvas id="minimap" width="264" height="196" aria-label="Explored map"></canvas>
+        <div class="legend">
+          <span><i class="swatch sw-you"></i>you</span>
+          <span><i class="swatch sw-rune"></i>rune</span>
+          <span><i class="swatch sw-exit"></i>exit gate</span>
+          <span><i class="swatch sw-wisp"></i>wisp</span>
+        </div>
+        <p id="survey-line">Surveyed 0% of this depth</p>
+      </div>
+
+      <div class="panel" id="objective-panel">
+        <h3>Objective</h3>
+        <ol id="objectives">
+          <li id="obj-runes">Gather the three tide-runes</li>
+          <li id="obj-exit">Reach the glowing exit gate</li>
+          <li id="obj-gems">Pocket gems for score (optional)</li>
+        </ol>
+        <div id="stamina-wrap"><span>Stamina</span><div id="stamina-bar"><div id="stamina-fill"></div></div></div>
+      </div>
+
+      <div class="panel" id="controls-panel">
+        <h3>Controls</h3>
+        <div class="btn-row">
+          <button id="btn-hint" type="button">Hint thread (H)</button>
+          <button id="btn-pause" type="button">Pause (P)</button>
+          <button id="btn-restart" type="button">Restart (R)</button>
+          <button id="btn-sound" type="button">Sound: on</button>
+        </div>
+        <div id="dpad" aria-label="On-screen movement">
+          <button type="button" data-dir="up" aria-label="Move up">▲</button>
+          <div class="dpad-mid">
+            <button type="button" data-dir="left" aria-label="Move left">◀</button>
+            <button type="button" data-dir="down" aria-label="Move down">▼</button>
+            <button type="button" data-dir="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
+        <p class="hint-text">Tip: a hint draws a golden thread to the nearest rune — or to the gate once
+          you hold all three — but the clock takes ten seconds for the favour.</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="colophon">
+    <span>Three depths · seeded mazes · wisps that hunt lantern-light · every run timed and counted</span>
+    <span id="seed-line"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
